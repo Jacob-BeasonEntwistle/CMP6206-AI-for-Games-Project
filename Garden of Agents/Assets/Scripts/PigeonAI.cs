@@ -302,4 +302,41 @@ public class PigeonAI : MonoBehaviour
             hunger = maxHunger;
         }
     }
+
+    public float GetMovementSpeed()
+    {
+        return speed;
+    }
+    public float GetHunger()
+    {
+        return hunger;
+    }
+    public Transform GetFoodTarget()
+    {
+        return foodTarget;
+    }
+    public Vector3 GetDestination()
+    {
+        return destination;
+    }
+    public GameObject GetGround()
+    {
+        return ground;
+    }
+    public State GetCurrentState()
+    {
+        return currentState;
+    }
+    public bool GetIsTired()
+    {
+        return isTired;
+    }
+    public bool GetIsRested()
+    {
+        return isRested;
+    }
+    public bool GetIsGrounded()
+    {
+        return isGrounded;
+    }
 }

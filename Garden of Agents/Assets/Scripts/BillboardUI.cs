@@ -7,10 +7,25 @@ public class BillboardUI : MonoBehaviour
     public TMP_Text nameText;
     public TMP_Text typeText;
 
-    public GameObject fsmPanel;
-    public GameObject btPanel;
-    public GameObject hivePanel;
-    public GameObject flowerbedPanel;
+    public GameObject uiPanel;
+
+    [SerializeField] private PigeonAI pigeon;
+
+    [SerializeField] private float moveSpeed;
+    [SerializeField] private Transform foodTarget;
+    [SerializeField] private GameObject ground;
+    [SerializeField] private State currentState;
+    [SerializeField] private float hunger;
+    [SerializeField] private bool isTired;
+    [SerializeField] private bool isRested;
+    [SerializeField] private bool isGrounded;
+    [SerializeField] private Vector3 destination;
+
+    [SerializeField] private SnailAI snail;
+
+    [SerializeField] private bool isEating;
+    [SerializeField] private float eatingTimer;
+    [SerializeField] private float moveTimer;
 
     private Camera mainCamera;
 
@@ -18,8 +33,8 @@ public class BillboardUI : MonoBehaviour
     {
         FSM,
         BehaviourTree,
-        Hive,
-        Flowerbed
+        Pathfinding,
+        Hive
     }
 
     public ObjectType objectType;
@@ -29,31 +44,42 @@ public class BillboardUI : MonoBehaviour
     {
         mainCamera = Camera.main;
 
-        fsmPanel.SetActive(false);
-        btPanel.SetActive(false);
-        hivePanel.SetActive(false);
-        flowerbedPanel.SetActive(false);
+        //uiPanel.SetActive(false);
+
+        name = gameObject.name;
+        typeText.text = objectType.ToString();
 
         switch (objectType)
         {
             case ObjectType.FSM:
-                fsmPanel.SetActive(true);
-                typeText.text = "FSM";
+                moveSpeed = pigeon.GetMovementSpeed();
+                ground = pigeon.GetGround();
                 break;
             
             case ObjectType.BehaviourTree:
-                btPanel.SetActive(true);
-                typeText.text = "Behaviour Tree";
                 break;
 
             case ObjectType.Hive:
-                hivePanel.SetActive(true);
-                typeText.text = "Environment";
                 break;
+        }
+    }
 
-            case ObjectType.Flowerbed:
-                flowerbedPanel.SetActive(true);
-                typeText.text = "Environment";
+    private void Update()
+    {
+        switch (objectType)
+        {
+            case ObjectType.FSM:
+                foodTarget = pigeon.GetFoodTarget();
+                currentState = pigeon.GetCurrentState();
+                hunger = pigeon.GetHunger();
+                isTired = pigeon.GetIsTired();
+                isRested = pigeon.GetIsRested();
+                isGrounded = pigeon.GetIsGrounded();
+                break;
+            case ObjectType.Pathfinding:
+                isEating = snail.GetIsEating();
+                eatingTimer = snail.GetEatingTimer();
+                moveTimer = snail.GetMoveTimer();
                 break;
         }
     }

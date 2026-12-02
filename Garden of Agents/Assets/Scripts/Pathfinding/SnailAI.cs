@@ -122,4 +122,12 @@ public class SnailAI : MonoBehaviour
     {
         return isEating;
     }
+    public float GetEatingTimer()
+    {
+        return eatingTimer;
+    }
+    public float GetMoveTimer()
+    {
+        return moveTimer;
+    }
 }
