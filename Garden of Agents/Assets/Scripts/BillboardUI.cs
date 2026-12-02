@@ -4,83 +4,38 @@ using UnityEngine.UIElements;
 
 public class BillboardUI : MonoBehaviour
 {
-    public TMP_Text nameText;
-    public TMP_Text typeText;
-
-    public GameObject uiPanel;
-
-    [SerializeField] private PigeonAI pigeon;
-
-    [SerializeField] private float moveSpeed;
-    [SerializeField] private Transform foodTarget;
-    [SerializeField] private GameObject ground;
-    [SerializeField] private State currentState;
-    [SerializeField] private float hunger;
-    [SerializeField] private bool isTired;
-    [SerializeField] private bool isRested;
-    [SerializeField] private bool isGrounded;
-    [SerializeField] private Vector3 destination;
-
-    [SerializeField] private SnailAI snail;
-
-    [SerializeField] private bool isEating;
-    [SerializeField] private float eatingTimer;
-    [SerializeField] private float moveTimer;
+    private IAIStatsProvider statsProvider;
 
     private Camera mainCamera;
+    
+    public TMP_Text nameText;
+    public TMP_Text typeText;
+    public TMP_Text currentActionText;
+    public TMP_Text positionText;
+    public TMP_Text targetText;
 
-    public enum ObjectType
-    {
-        FSM,
-        BehaviourTree,
-        Pathfinding,
-        Hive
-    }
+    public TMP_Text specialStatsText;
 
-    public ObjectType objectType;
+    public float debugTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         mainCamera = Camera.main;
 
-        //uiPanel.SetActive(false);
-
-        name = gameObject.name;
-        typeText.text = objectType.ToString();
-
-        switch (objectType)
-        {
-            case ObjectType.FSM:
-                moveSpeed = pigeon.GetMovementSpeed();
-                ground = pigeon.GetGround();
-                break;
-            
-            case ObjectType.BehaviourTree:
-                break;
-
-            case ObjectType.Hive:
-                break;
-        }
+        statsProvider = GetComponentInParent<IAIStatsProvider>();
     }
 
     private void Update()
     {
-        switch (objectType)
+        debugTimer += Time.deltaTime;
+
+        if (debugTimer >= 0.25f)
         {
-            case ObjectType.FSM:
-                foodTarget = pigeon.GetFoodTarget();
-                currentState = pigeon.GetCurrentState();
-                hunger = pigeon.GetHunger();
-                isTired = pigeon.GetIsTired();
-                isRested = pigeon.GetIsRested();
-                isGrounded = pigeon.GetIsGrounded();
-                break;
-            case ObjectType.Pathfinding:
-                isEating = snail.GetIsEating();
-                eatingTimer = snail.GetEatingTimer();
-                moveTimer = snail.GetMoveTimer();
-                break;
+            debugTimer = 0;
+
+            // Update Stats
+            RefreshAIStats();
         }
     }
 
@@ -90,5 +45,27 @@ public class BillboardUI : MonoBehaviour
 
         transform.rotation = Quaternion.LookRotation(
             transform.position - mainCamera.transform.position);
+    }
+
+    public void RefreshAIStats()
+    {
+        if (statsProvider == null) return;
+
+        BasicAIStats basicStats = statsProvider.GetBasicAIStats();
+
+        nameText.text = basicStats.Name;
+        typeText.text = basicStats.Type;
+        currentActionText.text = basicStats.Action;
+        positionText.text = basicStats.Position;
+        targetText.text = basicStats.Target;
+
+        SpecialAIStat[] specialStats = statsProvider.GetSpecialAIStats();
+
+        specialStatsText.text = "";
+
+        foreach (SpecialAIStat stat in specialStats)
+        {
+            specialStatsText.text += $"{stat.Label}: {stat.Value}\n";
+        }
     }
 }

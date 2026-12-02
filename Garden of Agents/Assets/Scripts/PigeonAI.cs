@@ -5,7 +5,7 @@ using UnityEngine;
 
 public enum State { None, Wander, Land, WanderOnFoot, FindFood }
 
-public class PigeonAI : MonoBehaviour
+public class PigeonAI : MonoBehaviour, IAIStatsProvider
 {
     [Header("Movement")]
     [SerializeField] private float speed = 2f;
@@ -303,40 +303,37 @@ public class PigeonAI : MonoBehaviour
         }
     }
 
-    public float GetMovementSpeed()
+    public BasicAIStats GetBasicAIStats()
     {
-        return speed;
+        BasicAIStats stats = new BasicAIStats();
+
+        stats.Name = $"Name: {gameObject.name}";
+        stats.Type = "Type: FSM";
+        stats.Action = $"Action: {currentState.ToString()}";
+        stats.Position = $"Position: {transform.position.ToString()}";
+        stats.Target = (foodTarget == null) ? "Target: None" : $"Target: Worm {foodTarget.position.ToString("#.##")}";
+
+        return stats;
     }
-    public float GetHunger()
+    public SpecialAIStat[] GetSpecialAIStats()
     {
-        return hunger;
-    }
-    public Transform GetFoodTarget()
-    {
-        return foodTarget;
-    }
-    public Vector3 GetDestination()
-    {
-        return destination;
-    }
-    public GameObject GetGround()
-    {
-        return ground;
-    }
-    public State GetCurrentState()
-    {
-        return currentState;
-    }
-    public bool GetIsTired()
-    {
-        return isTired;
-    }
-    public bool GetIsRested()
-    {
-        return isRested;
-    }
-    public bool GetIsGrounded()
-    {
-        return isGrounded;
+        SpecialAIStat[] stats = new SpecialAIStat[5];
+
+        stats[0].Label = "Current State";
+        stats[0].Value = currentState.ToString();
+
+        stats[1].Label = "Hunger";
+        stats[1].Value = hunger.ToString();
+
+        stats[2].Label = "Grounded";
+        stats[2].Value = isGrounded.ToString();
+
+        stats[3].Label = "Tired";
+        stats[3].Value = isTired.ToString();
+
+        stats[4].Label = "Rested";
+        stats[4].Value = isRested.ToString();
+
+        return stats;
     }
 }

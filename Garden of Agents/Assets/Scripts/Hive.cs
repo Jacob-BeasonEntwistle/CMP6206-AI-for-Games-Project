@@ -1,8 +1,10 @@
 using System.Linq;
 using UnityEngine;
 
-public class Hive : MonoBehaviour
+public class Hive : MonoBehaviour, IStorageStatsProvider
 {
+    private IStorageStatsProvider statsProvider;
+
     [Header("Hive Resources")]
     public int hiveNectarCount;         // Hive current nectar
     public int hivePollenCount;         // Hive current pollen
@@ -26,6 +28,8 @@ public class Hive : MonoBehaviour
 
     private void Start()
     {
+        statsProvider = GetComponentInParent<IStorageStatsProvider>();
+
         // On Start instantiate bee and assign to bees[]
         GameObject beeInstance = Instantiate(beePrefab, transform.position, Quaternion.identity);
         bees = GameObject.FindGameObjectsWithTag("Bee");
@@ -125,5 +129,43 @@ public class Hive : MonoBehaviour
 
         hiveNectarCount += nectar;
         hivePollenCount += pollen;
+    }
+
+    public BasicStorageStats GetBasicStorageStats()
+    {
+        BasicStorageStats stats = new BasicStorageStats();
+
+        stats.StorageType = $"Storage Type: {gameObject.name}";
+        stats.MaxNectar = $"Max Nectar: {maxNectar.ToString()}";
+        stats.MaxPollen = $"Max Pollen: {maxPollen.ToString()}";
+        stats.Nectar = $"Nectar: {hiveNectarCount.ToString()}";
+        stats.Pollen = $"Pollen: {hivePollenCount.ToString()}";
+
+        return stats;
+    }
+
+    public SpecialStorageStat[] GetSpecialStorageStats()
+    {
+        SpecialStorageStat[] stats = new SpecialStorageStat[6];
+
+        stats[0].Label = "Max bees";
+        stats[0].Value = maxBees.ToString();
+
+        stats[1].Label = "Number of bees";
+        stats[1].Value = bees.Length.ToString();
+
+        stats[2].Label = "Pollen Requirement";
+        stats[2].Value = pollenReq.ToString();
+
+        stats[3].Label = "Bee Production";
+        stats[3].Value = beeProductionTimer.ToString();
+
+        stats[4].Label = "Nectar Full";
+        stats[4].Value = nectarFull.ToString();
+
+        stats[5].Label = "Pollen Full";
+        stats[5].Value = pollenFull.ToString();
+
+        return stats;
     }
 }

@@ -3,11 +3,12 @@ using UnityEditor.TerrainTools;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
-public class SnailAI : MonoBehaviour
+public class SnailAI : MonoBehaviour, IAIStatsProvider
 {
     public PathfindingGrid grid;
     public Node currentNode;
     public Node previousNode;
+    private Node nextNode;
 
     public float moveTimer;
 
@@ -69,7 +70,7 @@ public class SnailAI : MonoBehaviour
     private void FindStrongestScent()
     {
         // Set the next node to none
-        Node nextNode = null;
+        nextNode = null;
 
         // Get the list of neighbours of the current node
         List<Node> neighbours = grid.GetNeighbours(currentNode);
@@ -122,12 +123,38 @@ public class SnailAI : MonoBehaviour
     {
         return isEating;
     }
-    public float GetEatingTimer()
+
+    public BasicAIStats GetBasicAIStats()
     {
-        return eatingTimer;
+        BasicAIStats stats = new BasicAIStats();
+
+        stats.Name = $"Name: {gameObject.name}";
+        stats.Type = "Type: Pathfinding";
+        stats.Action = (isEating) ? "Action: Eating" : "Action: Moving";
+        stats.Position = $"Position: {transform.position.ToString()}";
+        stats.Target = (nextNode == null) ? "Target: None" : $"Target: {nextNode.worldPosition.ToString()}";
+
+        return stats;
     }
-    public float GetMoveTimer()
+    public SpecialAIStat[] GetSpecialAIStats()
     {
-        return moveTimer;
+        SpecialAIStat[] stats = new SpecialAIStat[5];
+
+        stats[0].Label = "Current Node";
+        stats[0].Value = currentNode.worldPosition.ToString();
+
+        stats[1].Label = "Previous Node";
+        stats[1].Value = (previousNode == null) ? "None" : previousNode.worldPosition.ToString();
+
+        stats[2].Label = "Eating";
+        stats[2].Value = isEating.ToString();
+
+        stats[3].Label = "Move Timer";
+        stats[3].Value = moveTimer.ToString();
+
+        stats[4].Label = "Eating Timer";
+        stats[4].Value = eatingTimer.ToString();
+
+        return stats;
     }
 }

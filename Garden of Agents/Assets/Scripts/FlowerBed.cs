@@ -1,11 +1,15 @@
+using NUnit.Framework.Constraints;
 using System.Threading;
+using Unity.AppUI.Redux;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public enum FlowerType { None, Lavender, Sunflowers, Poppies };
 
-public class FlowerBed : MonoBehaviour
+public class FlowerBed : MonoBehaviour, IStorageStatsProvider
 {
+    private IStorageStatsProvider statsProvider;
+
     [Header("Flower Meshes")]
     [SerializeField] private GameObject lavenderPrefab;
     [SerializeField] private GameObject sunflowerPrefab;
@@ -29,6 +33,8 @@ public class FlowerBed : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        statsProvider = GetComponentInParent<IStorageStatsProvider>();
+
         if (flowerTransform == null)
         {
             flowerTransform = transform.Find("Flowers");
@@ -125,5 +131,31 @@ public class FlowerBed : MonoBehaviour
         // First GetChild(0): "Flowers"
         // Second GetChild(0): "Lavender/Sunflowers/Poppies"
         return transform.GetChild(0).GetChild(0).Find("CollectionPoint"); ;
+    }
+
+    public BasicStorageStats GetBasicStorageStats()
+    {
+        BasicStorageStats stats = new BasicStorageStats();
+
+        stats.StorageType = $"Storage Type: {type}";
+        stats.MaxNectar = $"Max Nectar: {flowerNectarCount.ToString()}";
+        stats.MaxPollen = $"Max Pollen: {flowerPollenCount.ToString()}";
+        stats.Nectar = $"Nectar: {currentNectarCount.ToString()}";
+        stats.Pollen = $"Pollen: {currentPollenCount.ToString()}";
+
+        return stats;
+    }
+
+    public SpecialStorageStat[] GetSpecialStorageStats()
+    {
+        SpecialStorageStat[] stats = new SpecialStorageStat[2];
+
+        stats[0].Label = "Resource Timer";
+        stats[0].Value = resourceTimer.ToString();
+
+        stats[1].Label = "Flower Collection Point";
+        stats[1].Value = GetFlowerCollectionPoint().position.ToString();
+
+        return stats;
     }
 }
