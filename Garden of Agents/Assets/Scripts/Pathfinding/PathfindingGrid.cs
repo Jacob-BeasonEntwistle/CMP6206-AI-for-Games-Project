@@ -18,10 +18,17 @@ public class PathfindingGrid : MonoBehaviour {
 
     public int maxScentLevel;
 
+	public GridVisualiser visualiser;
+
     void Awake() {
 		nodeDiameter = nodeRadius*2;
 		gridSizeX = Mathf.RoundToInt(gridWorldSize.x/nodeDiameter);
 		gridSizeY = Mathf.RoundToInt(gridWorldSize.y/nodeDiameter);
+
+		if (visualiser == null)
+		{
+			visualiser = GameObject.Find("GridVisualiser").GetComponent<GridVisualiser>();
+		}
 
 		// Value large enough to ensure the food can be sensed from opposite points in the grid
 		maxScentLevel = 52;
@@ -66,7 +73,8 @@ public class PathfindingGrid : MonoBehaviour {
 				int distance = Mathf.Abs(node.gridX - foodNode.gridX) + Mathf.Abs(node.gridY - foodNode.gridY);
 
 				// The scent of the food is the max scent level minus the distance from the food
-				int scent = maxScentLevel - distance;
+				// Mathf.Max(0, ...) prevents value becoming negative
+				int scent = Mathf.Max(0, maxScentLevel - distance);
 
 				// If the scent is greater than the current node's scent level, set it to scent
 				if (scent > node.scentLevel)
@@ -75,6 +83,9 @@ public class PathfindingGrid : MonoBehaviour {
 				}
 			}
 		}
+
+		// Refresh the nodes based on the newly generated food scents
+		visualiser.RefreshVisuals();
 	}
 
 	public List<Node> GetNeighbours(Node node) {
@@ -96,7 +107,6 @@ public class PathfindingGrid : MonoBehaviour {
 
 		return neighbours;
 	}
-	
 
 	public Node NodeFromWorldPoint(Vector3 worldPosition) {
 		// Subtracting transform.position.x/y accounts for the grid's offset
@@ -117,32 +127,7 @@ public class PathfindingGrid : MonoBehaviour {
 		// For each node in the grid
 		foreach (Node n in grid)
 		{
-			// Initialise the strongest scent
-			int strongestScent = 0;
-			int scent = 0;
-			float scentPercent = 0;
-
-			// For each node that is a food node in the grid
-			foreach (Node foodNode in grid)
-			{
-				// If the node isn't a food node, ignore it
-				if (!foodNode.food) continue;
-
-				// Get the distance between the current node and the food source
-				int distance = Mathf.Abs(n.gridX - foodNode.gridX) + Mathf.Abs(n.gridY - foodNode.gridY);
-
-				// Return the greatest value out of the compared values (keeps result between 0 and 25)
-				scent = Mathf.Max(0, maxScentLevel - distance);
-
-				// If the scent is greater than the strongest scent, make the scent the new strongest
-				if (scent > strongestScent)
-				{
-					strongestScent = scent;
-				}
-
-				// Calculate the percentage of the scent from 0.00 to 1.00
-				scentPercent = strongestScent / (float)maxScentLevel;
-			}
+			float scentPercent = n.scentLevel / (float)maxScentLevel;
 
             // Change the colour of the node based on the percentage of the scent (should create a gradient)
             Gizmos.color = Color.Lerp(
@@ -157,6 +142,20 @@ public class PathfindingGrid : MonoBehaviour {
 				// Set the colour of the node to red
                 Gizmos.color = Color.red;
             }
+
+            // If the node is the next node to move to
+            if (n.isNextNode)
+            {
+                // Set the colour to blue
+                Gizmos.color = Color.blue;
+            }
+
+            // If the node contains food
+            if (n.food)
+			{
+				// Set the exact square of food to yellow
+				Gizmos.color = Color.yellow;
+			}
 
 			// Set the transparency to 50%
 			Gizmos.color = new Color(Gizmos.color.r, Gizmos.color.g, Gizmos.color.b, 0.50f);

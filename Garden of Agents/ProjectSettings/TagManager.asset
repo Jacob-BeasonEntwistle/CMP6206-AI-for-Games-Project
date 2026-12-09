@@ -12,6 +12,7 @@ TagManager:
   - SnailFood
   - Grid
   - UIObjects
+  - PathfindingUI
   layers:
   - Default
   - TransparentFX

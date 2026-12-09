@@ -1,5 +1,6 @@
 using JetBrains.Annotations;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 // This is a Finite State Machine AI agent
 
@@ -10,8 +11,9 @@ public class PigeonAI : MonoBehaviour, IAIStatsProvider
     [Header("Movement")]
     [SerializeField] private float speed = 2f;
 
-    [Header("Hunger")]
+    [Header("Stats")]
     private float maxHunger = 100f;
+    private float maxEnergy = 70f;
     private float hungryThreshold = 40f;
 
     private bool reachedFood = false;
@@ -24,8 +26,9 @@ public class PigeonAI : MonoBehaviour, IAIStatsProvider
     [Header("Debug")]
     [SerializeField] private State currentState;
     [SerializeField] private float hunger;
+    [SerializeField] private float energy;
+
     [SerializeField] private bool isTired = false;
-    private float energyTimer;
     [SerializeField] private bool isRested = true;
     private float restTimer;
     [SerializeField] private bool isGrounded = false;
@@ -39,8 +42,8 @@ public class PigeonAI : MonoBehaviour, IAIStatsProvider
     {
         currentState = State.Wander;
 
-        //hunger = maxHunger;
-        hunger = 50f;
+        hunger = maxHunger;
+        energy = maxEnergy;
 
         // Doesn't require there to be a worm, but if there is, it sets it to the food target
         if (foodTarget == null)
@@ -85,6 +88,11 @@ public class PigeonAI : MonoBehaviour, IAIStatsProvider
 
         hunger -= 1 * Time.deltaTime;
 
+        if (!isGrounded && currentState != State.Land)
+        {
+            energy -= 1 * Time.deltaTime;
+        }
+
         debugTimer += Time.deltaTime;
 
         if (debugTimer >= 1f)
@@ -93,17 +101,14 @@ public class PigeonAI : MonoBehaviour, IAIStatsProvider
             debugTimer = 0f;
         }
 
-        energyTimer += Time.deltaTime;
-        if (energyTimer >= 40f)
+        if (energy <= 20f)
         {
-            Debug.Log($"[{this.name}]: Tired");
-
+            //Debug.Log($"[{this.name}]: Tired");
             isTired = true;
             isRested = false;
-            energyTimer = 0f;
         }
 
-        if (isTired && currentState == State.Land)
+        if (isTired && isGrounded)
         {
             restTimer += Time.deltaTime;
             if (restTimer >= 20f)
@@ -113,6 +118,8 @@ public class PigeonAI : MonoBehaviour, IAIStatsProvider
                 isTired = false;
                 isRested = true;
                 restTimer = 0f;
+
+                energy = maxEnergy;
             }
         }
     }
@@ -317,7 +324,7 @@ public class PigeonAI : MonoBehaviour, IAIStatsProvider
     }
     public SpecialAIStat[] GetSpecialAIStats()
     {
-        SpecialAIStat[] stats = new SpecialAIStat[5];
+        SpecialAIStat[] stats = new SpecialAIStat[6];
 
         stats[0].Label = "Current State";
         stats[0].Value = currentState.ToString();
@@ -325,14 +332,17 @@ public class PigeonAI : MonoBehaviour, IAIStatsProvider
         stats[1].Label = "Hunger";
         stats[1].Value = hunger.ToString();
 
-        stats[2].Label = "Grounded";
-        stats[2].Value = isGrounded.ToString();
+        stats[2].Label = "Energy";
+        stats[2].Value = energy.ToString();
 
-        stats[3].Label = "Tired";
-        stats[3].Value = isTired.ToString();
+        stats[3].Label = "Grounded";
+        stats[3].Value = isGrounded.ToString();
 
-        stats[4].Label = "Rested";
-        stats[4].Value = isRested.ToString();
+        stats[4].Label = "Tired";
+        stats[4].Value = isTired.ToString();
+
+        stats[5].Label = "Rested";
+        stats[5].Value = isRested.ToString();
 
         return stats;
     }
