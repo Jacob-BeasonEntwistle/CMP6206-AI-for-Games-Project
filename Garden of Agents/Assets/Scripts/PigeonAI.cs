@@ -311,7 +311,7 @@ public class PigeonAI : MonoBehaviour, IAIStatsProvider
         stats.Type = "Type: FSM";
         stats.Action = $"Action: {currentState.ToString()}";
         stats.Position = $"Position: {transform.position.ToString()}";
-        stats.Target = (foodTarget == null) ? "Target: None" : $"Target: Worm {foodTarget.position.ToString("#.##")}";
+        stats.Target = (foodTarget == null) ? "Target: None" : $"Target: Worm {foodTarget.position.ToString("0.00")}";
 
         return stats;
     }

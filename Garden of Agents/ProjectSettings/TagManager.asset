@@ -11,6 +11,7 @@ TagManager:
   - FlowerBed
   - SnailFood
   - Grid
+  - UIObjects
   layers:
   - Default
   - TransparentFX

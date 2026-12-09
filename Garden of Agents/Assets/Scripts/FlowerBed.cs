@@ -151,7 +151,7 @@ public class FlowerBed : MonoBehaviour, IStorageStatsProvider
         SpecialStorageStat[] stats = new SpecialStorageStat[2];
 
         stats[0].Label = "Resource Timer";
-        stats[0].Value = resourceTimer.ToString();
+        stats[0].Value = resourceTimer.ToString("0.00");
 
         stats[1].Label = "Flower Collection Point";
         stats[1].Value = GetFlowerCollectionPoint().position.ToString();

@@ -158,7 +158,7 @@ public class Hive : MonoBehaviour, IStorageStatsProvider
         stats[2].Value = pollenReq.ToString();
 
         stats[3].Label = "Bee Production";
-        stats[3].Value = beeProductionTimer.ToString();
+        stats[3].Value = beeProductionTimer.ToString("0.00");
 
         stats[4].Label = "Nectar Full";
         stats[4].Value = nectarFull.ToString();
