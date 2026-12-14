@@ -127,7 +127,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnailAI
   grid: {fileID: 0}
+  findScent: 0
   moveTimer: 0
+  smellTimer: 0
   snailFoodManager: {fileID: 0}
   isEating: 0
   eatingTimer: 0
@@ -222,6 +224,30 @@ PrefabInstance:
     - target: {fileID: 6807980226647676527, guid: aa318b5ad0cc237478f319e98e602ba5, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023167814214466966, guid: aa318b5ad0cc237478f319e98e602ba5, type: 3}
+      propertyPath: m_text
+      value: 'Current Node: (0.00, 0.00, 0.00)
+
+        Previous Node: (0.00, 0.00,
+        0.00)
+
+        Eating: False
+
+        Move Timer: 0.00
+
+        Eating Timer:
+        0.00
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023167814214466966, guid: aa318b5ad0cc237478f319e98e602ba5, type: 3}
+      propertyPath: m_fontSize
+      value: 0.055
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023167814214466966, guid: aa318b5ad0cc237478f319e98e602ba5, type: 3}
+      propertyPath: m_fontSizeMin
+      value: 0.055
       objectReference: {fileID: 0}
     - target: {fileID: 9069458439663032021, guid: aa318b5ad0cc237478f319e98e602ba5, type: 3}
       propertyPath: m_Name

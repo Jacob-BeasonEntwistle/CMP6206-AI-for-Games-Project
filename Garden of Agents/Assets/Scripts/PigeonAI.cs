@@ -330,10 +330,10 @@ public class PigeonAI : MonoBehaviour, IAIStatsProvider
         stats[0].Value = currentState.ToString();
 
         stats[1].Label = "Hunger";
-        stats[1].Value = hunger.ToString();
+        stats[1].Value = hunger.ToString("0.00");
 
         stats[2].Label = "Energy";
-        stats[2].Value = energy.ToString();
+        stats[2].Value = energy.ToString("0.00");
 
         stats[3].Label = "Grounded";
         stats[3].Value = isGrounded.ToString();
