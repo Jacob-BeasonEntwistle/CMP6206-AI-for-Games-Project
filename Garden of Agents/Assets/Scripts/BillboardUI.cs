@@ -4,57 +4,38 @@ using UnityEngine.UIElements;
 
 public class BillboardUI : MonoBehaviour
 {
-    public TMP_Text nameText;
-    public TMP_Text typeText;
-
-    public GameObject fsmPanel;
-    public GameObject btPanel;
-    public GameObject hivePanel;
-    public GameObject flowerbedPanel;
+    private IAIStatsProvider statsProvider;
 
     private Camera mainCamera;
+    
+    public TMP_Text nameText;
+    public TMP_Text typeText;
+    public TMP_Text currentActionText;
+    public TMP_Text positionText;
+    public TMP_Text targetText;
 
-    public enum ObjectType
-    {
-        FSM,
-        BehaviourTree,
-        Hive,
-        Flowerbed
-    }
+    public TMP_Text specialStatsText;
 
-    public ObjectType objectType;
+    public float debugTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         mainCamera = Camera.main;
 
-        fsmPanel.SetActive(false);
-        btPanel.SetActive(false);
-        hivePanel.SetActive(false);
-        flowerbedPanel.SetActive(false);
+        statsProvider = GetComponentInParent<IAIStatsProvider>();
+    }
 
-        switch (objectType)
+    private void Update()
+    {
+        debugTimer += Time.deltaTime;
+
+        if (debugTimer >= 0.25f)
         {
-            case ObjectType.FSM:
-                fsmPanel.SetActive(true);
-                typeText.text = "FSM";
-                break;
-            
-            case ObjectType.BehaviourTree:
-                btPanel.SetActive(true);
-                typeText.text = "Behaviour Tree";
-                break;
+            debugTimer = 0;
 
-            case ObjectType.Hive:
-                hivePanel.SetActive(true);
-                typeText.text = "Environment";
-                break;
-
-            case ObjectType.Flowerbed:
-                flowerbedPanel.SetActive(true);
-                typeText.text = "Environment";
-                break;
+            // Update Stats
+            RefreshAIStats();
         }
     }
 
@@ -64,5 +45,27 @@ public class BillboardUI : MonoBehaviour
 
         transform.rotation = Quaternion.LookRotation(
             transform.position - mainCamera.transform.position);
+    }
+
+    public void RefreshAIStats()
+    {
+        if (statsProvider == null) return;
+
+        BasicAIStats basicStats = statsProvider.GetBasicAIStats();
+
+        nameText.text = basicStats.Name;
+        typeText.text = basicStats.Type;
+        currentActionText.text = basicStats.Action;
+        positionText.text = basicStats.Position;
+        targetText.text = basicStats.Target;
+
+        SpecialAIStat[] specialStats = statsProvider.GetSpecialAIStats();
+
+        specialStatsText.text = "";
+
+        foreach (SpecialAIStat stat in specialStats)
+        {
+            specialStatsText.text += $"{stat.Label}: {stat.Value}\n";
+        }
     }
 }

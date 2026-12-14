@@ -9,6 +9,10 @@ TagManager:
   - Bee
   - Beehive
   - FlowerBed
+  - SnailFood
+  - Grid
+  - UIObjects
+  - PathfindingUI
   layers:
   - Default
   - TransparentFX
@@ -17,9 +21,9 @@ TagManager:
   - Water
   - UI
   - Player
-  - 
-  - 
-  - 
+  - Unwalkable
+  - Food
+  - Grid
   - 
   - 
   - 
