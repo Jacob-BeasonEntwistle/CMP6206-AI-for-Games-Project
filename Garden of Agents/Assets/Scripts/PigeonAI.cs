@@ -1,44 +1,49 @@
 using JetBrains.Annotations;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 // This is a Finite State Machine AI agent
 
 public enum State { None, Wander, Land, WanderOnFoot, FindFood }
 
-public class PigeonAI : MonoBehaviour
+public class PigeonAI : MonoBehaviour, IAIStatsProvider
 {
-    public State currentState;
+    [Header("Movement")]
+    [SerializeField] private float speed = 2f;
 
-    private Vector3 destination;
-    private float groundLevel = 0.5f;
-
-    private float speed = 2f;
-
+    [Header("Stats")]
     private float maxHunger = 100f;
-    private float hunger;
+    private float maxEnergy = 70f;
     private float hungryThreshold = 40f;
+
     private bool reachedFood = false;
 
-    private bool isTired = false;
-    private bool isRested = true;
-    private bool isGrounded = false;
-    float energyTimer;
-    float restTimer;
+    [Header("World Values")]
+    [SerializeField] private Transform foodTarget;
+    [SerializeField] private GameObject ground;
+    private float groundLevel = 0.5f;
+
+    [Header("Debug")]
+    [SerializeField] private State currentState;
+    [SerializeField] private float hunger;
+    [SerializeField] private float energy;
+
+    [SerializeField] private bool isTired = false;
+    [SerializeField] private bool isRested = true;
+    private float restTimer;
+    [SerializeField] private bool isGrounded = false;
+    [SerializeField] private Vector3 destination;
 
     private float debugTimer = 1f;
-    private bool shownCurrentState = false;
-
-
-    public Transform foodTarget;
-
-    public GameObject ground;
+    //private bool shownCurrentState = false;
+    private State previousState;
 
     private void Start()
     {
         currentState = State.Wander;
 
-        //hunger = maxHunger;
-        hunger = 50f;
+        hunger = maxHunger;
+        energy = maxEnergy;
 
         // Doesn't require there to be a worm, but if there is, it sets it to the food target
         if (foodTarget == null)
@@ -51,7 +56,7 @@ public class PigeonAI : MonoBehaviour
             }
         }
 
-        // Prevents the pigeon heading straight for (0, 0, 0) on game start
+        // Prevents the FSM heading straight for (0, 0, 0) on game start
         destination = RandomPoint();
     }
 
@@ -74,13 +79,19 @@ public class PigeonAI : MonoBehaviour
                 break;
         }
 
-        if (shownCurrentState == false)
+        // State changes only logged when the FSM transitions to a new state
+        if (currentState != previousState)
         {
-            Debug.Log($"[{this.name}] Current State: {currentState}");
-            shownCurrentState = true;
+            Debug.Log($"[{name}] State changed: {previousState} -> {currentState}");
+            previousState = currentState;
         }
 
         hunger -= 1 * Time.deltaTime;
+
+        if (!isGrounded && currentState != State.Land)
+        {
+            energy -= 1 * Time.deltaTime;
+        }
 
         debugTimer += Time.deltaTime;
 
@@ -90,17 +101,14 @@ public class PigeonAI : MonoBehaviour
             debugTimer = 0f;
         }
 
-        energyTimer += Time.deltaTime;
-        if (energyTimer >= 40f)
+        if (energy <= 20f)
         {
-            Debug.Log($"[{this.name}]: Tired");
-
+            //Debug.Log($"[{this.name}]: Tired");
             isTired = true;
             isRested = false;
-            energyTimer = 0f;
         }
 
-        if (isTired && currentState == State.Land)
+        if (isTired && isGrounded)
         {
             restTimer += Time.deltaTime;
             if (restTimer >= 20f)
@@ -110,6 +118,8 @@ public class PigeonAI : MonoBehaviour
                 isTired = false;
                 isRested = true;
                 restTimer = 0f;
+
+                energy = maxEnergy;
             }
         }
     }
@@ -126,11 +136,12 @@ public class PigeonAI : MonoBehaviour
         );
     }
 
-    // Turns the pigeon AI to face the direction it's flying in
+    // Turns the FSM to face the direction it's flying in
     private void TurnToFace(Vector3 target)
     {
-        // (transform.pos - destination because pigeon mesh is backwards)
-        Quaternion rotation = Quaternion.LookRotation(transform.position - target, Vector3.up);
+        // Get the required rotation needed to face the target position
+        Quaternion rotation = Quaternion.LookRotation(target - transform.position, Vector3.up);
+        // Apply the rotation to the object
         transform.rotation = rotation;
         
         // Use this to slowly turn towards location - might be useful for realistic turning
@@ -155,7 +166,7 @@ public class PigeonAI : MonoBehaviour
 
         TurnToFace(destination);
 
-        // Move the pigeon towards the chosen destination at the set speed
+        // Move the FSM towards the chosen destination at the set speed
         transform.position = Vector3.MoveTowards(
             transform.position,
             destination,
@@ -231,8 +242,8 @@ public class PigeonAI : MonoBehaviour
         }
     }
 
-    // Could have "hunger" which ticks down and gives pigeon a reason to land
-    // Worm spotted, pigeon hunger bar a certain threshold, chase worm
+    // "Hunger" is a value that ticks down and gives FSM a reason to land
+    // Worm spotted -> FSM hunger bar a certain threshold? -> reach worm and eat
     public void FindFood()
     {
         // Looks for worm but doesn't crash if there is none
@@ -283,6 +294,8 @@ public class PigeonAI : MonoBehaviour
 
     private void Eat()
     {
+        reachedFood = false;
+
         hunger += 50f;
 
         Destroy(foodTarget.gameObject);
@@ -295,5 +308,42 @@ public class PigeonAI : MonoBehaviour
         {
             hunger = maxHunger;
         }
+    }
+
+    public BasicAIStats GetBasicAIStats()
+    {
+        BasicAIStats stats = new BasicAIStats();
+
+        stats.Name = $"Name: {gameObject.name}";
+        stats.Type = "Type: FSM";
+        stats.Action = $"Action: {currentState.ToString()}";
+        stats.Position = $"Position: {transform.position.ToString()}";
+        stats.Target = (foodTarget == null) ? "Target: None" : $"Target: Worm {foodTarget.position.ToString("0.00")}";
+
+        return stats;
+    }
+    public SpecialAIStat[] GetSpecialAIStats()
+    {
+        SpecialAIStat[] stats = new SpecialAIStat[6];
+
+        stats[0].Label = "Current State";
+        stats[0].Value = currentState.ToString();
+
+        stats[1].Label = "Hunger";
+        stats[1].Value = hunger.ToString("0.00");
+
+        stats[2].Label = "Energy";
+        stats[2].Value = energy.ToString("0.00");
+
+        stats[3].Label = "Grounded";
+        stats[3].Value = isGrounded.ToString();
+
+        stats[4].Label = "Tired";
+        stats[4].Value = isTired.ToString();
+
+        stats[5].Label = "Rested";
+        stats[5].Value = isRested.ToString();
+
+        return stats;
     }
 }

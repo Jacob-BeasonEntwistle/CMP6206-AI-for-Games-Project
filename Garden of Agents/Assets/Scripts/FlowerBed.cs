@@ -1,45 +1,71 @@
+using NUnit.Framework.Constraints;
 using System.Threading;
+using Unity.AppUI.Redux;
+using Unity.VisualScripting;
 using UnityEngine;
 
-public enum FlowerType { Lavender, Sunflowers, Poppies };
+public enum FlowerType { None, Lavender, Sunflowers, Poppies };
 
-public class FlowerBed : MonoBehaviour
+public class FlowerBed : MonoBehaviour, IStorageStatsProvider
 {
+    private IStorageStatsProvider statsProvider;
+
+    [Header("Flower Meshes")]
+    [SerializeField] private GameObject lavenderPrefab;
+    [SerializeField] private GameObject sunflowerPrefab;
+    [SerializeField] private GameObject poppiesPrefab;
+
+    private Transform flowerTransform;
+    private Transform collectionPoint;
+
+    [Header("Flower Stats")]
+    public FlowerType type;
+
     public int flowerNectarCount;
     public int flowerPollenCount;
 
+    [Header("FlowerBed Resources")]
     public int currentNectarCount;
     public int currentPollenCount;
-
-    public FlowerType type;
 
     public float resourceTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // Setting the max nectar / pollen count
-        if (type == FlowerType.Lavender)
+        statsProvider = GetComponentInParent<IStorageStatsProvider>();
+
+        if (flowerTransform == null)
         {
-            flowerNectarCount = 100;
-            flowerPollenCount = 100;
+            flowerTransform = transform.Find("Flowers");
         }
 
-        if (type == FlowerType.Sunflowers)
+        // Setting the max nectar / pollen count and changing the appearance of the flowers
+        switch (type)
         {
-            flowerNectarCount = 60;
-            flowerPollenCount = 60;
+            case FlowerType.Lavender:
+                flowerNectarCount = 100;
+                flowerPollenCount = 80;
+
+                Instantiate(lavenderPrefab, flowerTransform);
+                break;
+            case FlowerType.Sunflowers:
+                flowerNectarCount = 60;
+                flowerPollenCount = 40;
+
+                Instantiate(sunflowerPrefab, flowerTransform);
+                break;
+            case FlowerType.Poppies:
+                flowerNectarCount = 30;
+                flowerPollenCount = 10;
+
+                Instantiate(poppiesPrefab, flowerTransform);
+                break;
         }
 
-        if (type == FlowerType.Poppies)
-        {
-            flowerNectarCount = 30;
-            flowerPollenCount = 30;
-        }
-
-        // Start the game with flower resources at half capacity
-        currentNectarCount = flowerNectarCount / 2;
-        currentPollenCount = flowerPollenCount / 2;
+        // Start the game with flower resources at max capacity
+        currentNectarCount = flowerNectarCount;
+        currentPollenCount = flowerPollenCount;
     }
 
     // Update is called once per frame
@@ -74,13 +100,62 @@ public class FlowerBed : MonoBehaviour
         }
     }
 
-    public void CollectNectar()
+    public int GetNectar()
     {
-        currentNectarCount -= 20;
+        return currentNectarCount;
+    }
+    public int GetPollen()
+    {
+        return currentPollenCount;
+    }
+    public void TakeNectar(int nectar)
+    {
+        currentNectarCount -= nectar;
+
+        if (currentNectarCount < 0)
+        {
+            currentNectarCount = 0;
+        }
+    }
+    public void TakePollen(int pollen)
+    {
+        currentPollenCount -= pollen;
+
+        if (currentPollenCount < 0)
+        {
+            currentPollenCount = 0;
+        }
+    }
+    public Transform GetFlowerCollectionPoint()
+    {
+        // First GetChild(0): "Flowers"
+        // Second GetChild(0): "Lavender/Sunflowers/Poppies"
+        return transform.GetChild(0).GetChild(0).Find("CollectionPoint"); ;
     }
 
-    public void CollectPollen()
+    public BasicStorageStats GetBasicStorageStats()
     {
-        currentPollenCount -= 20;
+        BasicStorageStats stats = new BasicStorageStats();
+
+        stats.StorageType = $"Storage Type: {type}";
+        stats.MaxNectar = $"Max Nectar: {flowerNectarCount.ToString()}";
+        stats.MaxPollen = $"Max Pollen: {flowerPollenCount.ToString()}";
+        stats.Nectar = $"Nectar: {currentNectarCount.ToString()}";
+        stats.Pollen = $"Pollen: {currentPollenCount.ToString()}";
+
+        return stats;
+    }
+
+    public SpecialStorageStat[] GetSpecialStorageStats()
+    {
+        SpecialStorageStat[] stats = new SpecialStorageStat[2];
+
+        stats[0].Label = "Resource Timer";
+        stats[0].Value = resourceTimer.ToString("0.00");
+
+        stats[1].Label = "Flower Collection Point";
+        stats[1].Value = GetFlowerCollectionPoint().position.ToString();
+
+        return stats;
     }
 }
