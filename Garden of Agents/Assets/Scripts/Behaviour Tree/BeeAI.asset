@@ -21,167 +21,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 7011450672179577855
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 1
-          m_Value1: 0
-        Name: Self
-        m_Value: {fileID: 0}
-    - rid: 7011450674799181824
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 12602839846499639666
-          m_Value1: 6988550678864378158
-        Name: moveSpeed
-        m_Value: 5
-    - rid: 7011450674799181825
-      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 6787119523355353181
-          m_Value1: 7569433577561809183
-        Name: beeNectar
-        m_Value: 0
-    - rid: 7011450674799181826
-      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 8654477992914128131
-          m_Value1: 4401849051014918286
-        Name: beePollen
-        m_Value: 0
-    - rid: 7011450674799181827
-      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 17646148104211987397
-          m_Value1: 16516670074696610778
-        Name: maxResourceCapacity
-        m_Value: 50
-    - rid: 7011450674799181828
-      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 7202535139693848895
-          m_Value1: 14110960782042665910
-        Name: inventoryFull
-        m_Value: 0
-    - rid: 7011450674799181829
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 10274173872782565125
-          m_Value1: 14632145828776391377
-        Name: Beehive
-        m_Value: {fileID: 0}
-    - rid: 7011450674799181830
-      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 16213035026203648250
-          m_Value1: 11906225425605505666
-        Name: hiveNectar
-        m_Value: 0
-    - rid: 7011450674799181831
-      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 4337814984913212035
-          m_Value1: 4285928832938750784
-        Name: hivePollen
-        m_Value: 0
-    - rid: 7011450674799181832
-      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 18242826136515296526
-          m_Value1: 4903925781396394957
-        Name: resourceLowThreshold
-        m_Value: 40
-    - rid: 7011450674799181833
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 6240962416136355602
-          m_Value1: 17440736808299701544
-        Name: hiveInteractArea
-        m_Value: 2
-    - rid: 7011450674799181834
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 9143311634990262655
-          m_Value1: 2489936585323900161
-        Name: TargetFlower
-        m_Value: {fileID: 0}
-    - rid: 7011450674799181835
-      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 4145302018458630113
-          m_Value1: 553365531426583762
-        Name: needResources
-        m_Value: 1
-    - rid: 7011450674799182071
-      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: Beehive
-    - rid: 7011450674799182097
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 3
-    - rid: 7011450674799182098
-      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 1
-    - rid: 7011450674799182099
-      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 0
-    - rid: 7011450674799182103
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 3
-    - rid: 7011450674799182110
-      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 1
-    - rid: 7011450674799182111
-      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 0
-    - rid: 7011450674799182112
+    - rid: 5814834649589875032
       type: {class: ParallelAllComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -192,10 +32,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Children:
-        - rid: 7011450674799182113
-        - rid: 7011450674799182114
+        - rid: 5814834649589875033
+        - rid: 5814834649589875034
         m_RegisteredObservers: []
-    - rid: 7011450674799182113
+    - rid: 5814834649589875033
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -204,12 +44,12 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182112
+          rid: 5814834649589875032
         m_Child:
-          rid: 7011450674799182115
+          rid: 5814834649589875049
         Repeat: 1
         AllowMultipleRepeatsPerTick: 0
-    - rid: 7011450674799182114
+    - rid: 5814834649589875034
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -218,12 +58,124 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182112
+          rid: 5814834649589875032
         m_Child:
-          rid: 7011450674799182116
+          rid: 5814834649589875050
         Repeat: 0
         AllowMultipleRepeatsPerTick: 0
-    - rid: 7011450674799182115
+    - rid: 5814834649589875035
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 5814834649589875036
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12602839846499639666
+          m_Value1: 6988550678864378158
+        Name: moveSpeed
+        m_Value: 5
+    - rid: 5814834649589875037
+      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 6787119523355353181
+          m_Value1: 7569433577561809183
+        Name: beeNectar
+        m_Value: 0
+    - rid: 5814834649589875038
+      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 8654477992914128131
+          m_Value1: 4401849051014918286
+        Name: beePollen
+        m_Value: 0
+    - rid: 5814834649589875039
+      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 17646148104211987397
+          m_Value1: 16516670074696610778
+        Name: maxResourceCapacity
+        m_Value: 50
+    - rid: 5814834649589875040
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 7202535139693848895
+          m_Value1: 14110960782042665910
+        Name: inventoryFull
+        m_Value: 0
+    - rid: 5814834649589875041
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10274173872782565125
+          m_Value1: 14632145828776391377
+        Name: Beehive
+        m_Value: {fileID: 0}
+    - rid: 5814834649589875042
+      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 16213035026203648250
+          m_Value1: 11906225425605505666
+        Name: hiveNectar
+        m_Value: 0
+    - rid: 5814834649589875043
+      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 4337814984913212035
+          m_Value1: 4285928832938750784
+        Name: hivePollen
+        m_Value: 0
+    - rid: 5814834649589875044
+      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 18242826136515296526
+          m_Value1: 4903925781396394957
+        Name: resourceLowThreshold
+        m_Value: 40
+    - rid: 5814834649589875045
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 6240962416136355602
+          m_Value1: 17440736808299701544
+        Name: hiveInteractArea
+        m_Value: 2
+    - rid: 5814834649589875046
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 9143311634990262655
+          m_Value1: 2489936585323900161
+        Name: TargetFlower
+        m_Value: {fileID: 0}
+    - rid: 5814834649589875047
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 4145302018458630113
+          m_Value1: 553365531426583762
+        Name: needResources
+        m_Value: 1
+    - rid: 5814834649589875048
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11996508892972843436
+          m_Value1: 11727906222297020352
+        Name: FlowerMemory
+        m_Value: []
+    - rid: 5814834649589875049
       type: {class: BranchingConditionComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -232,22 +184,22 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182113
+          rid: 5814834649589875033
         m_Children:
-        - rid: 7011450674799182117
-        - rid: 7011450674799182118
+        - rid: 5814834649589875051
+        - rid: 5814834649589875052
         m_RegisteredObservers: []
         m_Conditions:
-        - rid: 7011450674799182119
+        - rid: 5814834649589875053
         m_RequiresAllConditions: 0
         True:
-          rid: 7011450674799182117
+          rid: 5814834649589875051
         False:
-          rid: 7011450674799182118
+          rid: 5814834649589875052
         m_CurrentChild:
           rid: -2
         m_ObserverType: 0
-    - rid: 7011450674799182116
+    - rid: 5814834649589875050
       type: {class: FindObjectWithTagAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -256,12 +208,12 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182114
+          rid: 5814834649589875034
         Object:
-          rid: 7011450674799181829
+          rid: 5814834649589875041
         Tag:
-          rid: 7011450674799182071
-    - rid: 7011450674799182117
+          rid: 5814834649589875054
+    - rid: 5814834649589875051
       type: {class: BranchingConditionComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -270,22 +222,22 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182115
+          rid: 5814834649589875049
         m_Children:
-        - rid: 7011450674799182120
-        - rid: 7011450674799182121
+        - rid: 5814834649589875055
+        - rid: 5814834649589875056
         m_RegisteredObservers: []
         m_Conditions:
-        - rid: 7011450674799182122
+        - rid: 5814834649589875057
         m_RequiresAllConditions: 0
         True:
-          rid: 7011450674799182120
+          rid: 5814834649589875055
         False:
-          rid: 7011450674799182121
+          rid: 5814834649589875056
         m_CurrentChild:
           rid: -2
         m_ObserverType: 0
-    - rid: 7011450674799182118
+    - rid: 5814834649589875052
       type: {class: BranchingConditionComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -294,35 +246,43 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182115
+          rid: 5814834649589875049
         m_Children:
-        - rid: 7011450674799182123
-        - rid: 7011450674799182124
+        - rid: 5814834649589875058
+        - rid: 5814834649589875059
         m_RegisteredObservers: []
         m_Conditions:
-        - rid: 7011450674799182125
+        - rid: 5814834649589875060
         m_RequiresAllConditions: 0
         True:
-          rid: 7011450674799182123
+          rid: 5814834649589875058
         False:
-          rid: 7011450674799182124
+          rid: 5814834649589875059
         m_CurrentChild:
           rid: -2
         m_ObserverType: 0
-    - rid: 7011450674799182119
+    - rid: 5814834649589875053
       type: {class: IsInventoryFullCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
           rid: 8455035058607620282
         InventoryFull:
-          rid: 7011450674799181828
+          rid: 5814834649589875040
         BeeNectar:
-          rid: 7011450674799181825
+          rid: 5814834649589875037
         BeePollen:
-          rid: 7011450674799181826
+          rid: 5814834649589875038
         MaxResourceCapacity:
-          rid: 7011450674799181827
-    - rid: 7011450674799182120
+          rid: 5814834649589875039
+    - rid: 5814834649589875054
+      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: Beehive
+    - rid: 5814834649589875055
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -331,13 +291,13 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182117
+          rid: 5814834649589875051
         m_Children:
-        - rid: 7011450674799182126
-        - rid: 7011450674799182127
-        - rid: 7011450674799182128
+        - rid: 5814834649589875061
+        - rid: 5814834649589875062
+        - rid: 5814834649589875063
         m_RegisteredObservers: []
-    - rid: 7011450674799182121
+    - rid: 5814834649589875056
       type: {class: ReturnToHiveAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -346,26 +306,26 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182117
+          rid: 5814834649589875051
         Bee:
-          rid: 7011450672179577855
+          rid: 5814834649589875035
         Hive:
-          rid: 7011450674799181829
+          rid: 5814834649589875041
         Speed:
-          rid: 7011450674799181824
-    - rid: 7011450674799182122
+          rid: 5814834649589875036
+    - rid: 5814834649589875057
       type: {class: IsAtHiveCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
           rid: 8455035058607620282
         Bee:
-          rid: 7011450672179577855
+          rid: 5814834649589875035
         Hive:
-          rid: 7011450674799181829
+          rid: 5814834649589875041
         HiveInteractArea:
-          rid: 7011450674799181833
+          rid: 5814834649589875045
         interactiveArea: 4
-    - rid: 7011450674799182123
+    - rid: 5814834649589875058
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -374,13 +334,13 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182118
+          rid: 5814834649589875052
         m_Children:
-        - rid: 7011450674799182129
-        - rid: 7011450674799182130
-        - rid: 7011450674799182131
+        - rid: 5814834649589875064
+        - rid: 5814834649589875065
+        - rid: 5814834649589875066
         m_RegisteredObservers: []
-    - rid: 7011450674799182124
+    - rid: 5814834649589875059
       type: {class: BranchingConditionComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -389,29 +349,29 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182118
+          rid: 5814834649589875052
         m_Children:
-        - rid: 7011450674799182132
-        - rid: 7011450674799182133
+        - rid: 5814834649589875067
+        - rid: 5814834649589875068
         m_RegisteredObservers: []
         m_Conditions:
-        - rid: 7011450674799182134
+        - rid: 5814834649589875069
         m_RequiresAllConditions: 0
         True:
-          rid: 7011450674799182132
+          rid: 5814834649589875067
         False:
-          rid: 7011450674799182133
+          rid: 5814834649589875068
         m_CurrentChild:
           rid: -2
         m_ObserverType: 0
-    - rid: 7011450674799182125
+    - rid: 5814834649589875060
       type: {class: HiveNeedResourcesCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
           rid: 8455035058607620282
         NeedResources:
-          rid: 7011450674799181835
-    - rid: 7011450674799182126
+          rid: 5814834649589875047
+    - rid: 5814834649589875061
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -420,12 +380,12 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182120
+          rid: 5814834649589875055
         m_Children:
-        - rid: 7011450674799182135
-        - rid: 7011450674799182136
+        - rid: 5814834649589875070
+        - rid: 5814834649589875071
         m_RegisteredObservers: []
-    - rid: 7011450674799182127
+    - rid: 5814834649589875062
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -434,13 +394,13 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182120
+          rid: 5814834649589875055
         m_Children:
-        - rid: 7011450674799182137
-        - rid: 7011450674799182138
-        - rid: 7011450674799182139
+        - rid: 5814834649589875072
+        - rid: 5814834649589875073
+        - rid: 5814834649589875074
         m_RegisteredObservers: []
-    - rid: 7011450674799182128
+    - rid: 5814834649589875063
       type: {class: BranchingConditionComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -449,22 +409,22 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182120
+          rid: 5814834649589875055
         m_Children:
-        - rid: 7011450674799182140
-        - rid: 7011450674799182141
+        - rid: 5814834649589875075
+        - rid: 5814834649589875076
         m_RegisteredObservers: []
         m_Conditions:
-        - rid: 7011450674799182142
+        - rid: 5814834649589875077
         m_RequiresAllConditions: 0
         True:
-          rid: 7011450674799182140
+          rid: 5814834649589875075
         False:
-          rid: 7011450674799182141
+          rid: 5814834649589875076
         m_CurrentChild:
           rid: -2
         m_ObserverType: 0
-    - rid: 7011450674799182129
+    - rid: 5814834649589875064
       type: {class: FindTargetFlowerAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -473,12 +433,14 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182123
+          rid: 5814834649589875058
         Bee:
-          rid: 7011450672179577855
+          rid: 5814834649589875035
         Flower:
-          rid: 7011450674799181834
-    - rid: 7011450674799182130
+          rid: 5814834649589875046
+        FlowerMemory:
+          rid: 5814834649589875048
+    - rid: 5814834649589875065
       type: {class: MoveToFlowerAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -487,14 +449,14 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182123
+          rid: 5814834649589875058
         Bee:
-          rid: 7011450672179577855
+          rid: 5814834649589875035
         Flower:
-          rid: 7011450674799181834
+          rid: 5814834649589875046
         Speed:
-          rid: 7011450674799181824
-    - rid: 7011450674799182131
+          rid: 5814834649589875036
+    - rid: 5814834649589875066
       type: {class: CollectResourcesAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -503,18 +465,18 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182123
+          rid: 5814834649589875058
         Flower:
-          rid: 7011450674799181834
+          rid: 5814834649589875046
         BeeNectar:
-          rid: 7011450674799181825
+          rid: 5814834649589875037
         BeePollen:
-          rid: 7011450674799181826
+          rid: 5814834649589875038
         InventoryFull:
-          rid: 7011450674799181828
+          rid: 5814834649589875040
         MaxResourceCapacity:
-          rid: 7011450674799181827
-    - rid: 7011450674799182132
+          rid: 5814834649589875039
+    - rid: 5814834649589875067
       type: {class: ParallelAllComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -523,12 +485,12 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182124
+          rid: 5814834649589875059
         m_Children:
-        - rid: 7011450674799182143
-        - rid: 7011450674799182144
+        - rid: 5814834649589875078
+        - rid: 5814834649589875079
         m_RegisteredObservers: []
-    - rid: 7011450674799182133
+    - rid: 5814834649589875068
       type: {class: ReturnToHiveAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -537,26 +499,26 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182124
+          rid: 5814834649589875059
         Bee:
-          rid: 7011450672179577855
+          rid: 5814834649589875035
         Hive:
-          rid: 7011450674799181829
+          rid: 5814834649589875041
         Speed:
-          rid: 7011450674799181824
-    - rid: 7011450674799182134
+          rid: 5814834649589875036
+    - rid: 5814834649589875069
       type: {class: IsAtHiveCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
           rid: 8455035058607620282
         Bee:
-          rid: 7011450672179577855
+          rid: 5814834649589875035
         Hive:
-          rid: 7011450674799181829
+          rid: 5814834649589875041
         HiveInteractArea:
-          rid: 7011450674799181833
+          rid: 5814834649589875045
         interactiveArea: 4
-    - rid: 7011450674799182135
+    - rid: 5814834649589875070
       type: {class: DepositResourcesAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -565,14 +527,14 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182126
+          rid: 5814834649589875061
         BeeNectar:
-          rid: 7011450674799181825
+          rid: 5814834649589875037
         BeePollen:
-          rid: 7011450674799181826
+          rid: 5814834649589875038
         Hive:
-          rid: 7011450674799181829
-    - rid: 7011450674799182136
+          rid: 5814834649589875041
+    - rid: 5814834649589875071
       type: {class: WaitAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -581,10 +543,10 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182126
+          rid: 5814834649589875061
         SecondsToWait:
-          rid: 7011450674799182097
-    - rid: 7011450674799182137
+          rid: 5814834649589875080
+    - rid: 5814834649589875072
       type: {class: GetHiveResourcesAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -593,14 +555,14 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182127
+          rid: 5814834649589875062
         HiveNectarCount:
-          rid: 7011450674799181830
+          rid: 5814834649589875042
         HivePollenCount:
-          rid: 7011450674799181831
+          rid: 5814834649589875043
         Beehive:
-          rid: 7011450674799181829
-    - rid: 7011450674799182138
+          rid: 5814834649589875041
+    - rid: 5814834649589875073
       type: {class: LogVariableToConsoleAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -609,10 +571,10 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182127
+          rid: 5814834649589875062
         Variable:
-          rid: 7011450674799181830
-    - rid: 7011450674799182139
+          rid: 5814834649589875042
+    - rid: 5814834649589875074
       type: {class: LogVariableToConsoleAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -621,10 +583,10 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182127
+          rid: 5814834649589875062
         Variable:
-          rid: 7011450674799181831
-    - rid: 7011450674799182140
+          rid: 5814834649589875043
+    - rid: 5814834649589875075
       type: {class: SetVariableValueAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -633,12 +595,12 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182128
+          rid: 5814834649589875063
         Variable:
-          rid: 7011450674799181835
+          rid: 5814834649589875047
         Value:
-          rid: 7011450674799182098
-    - rid: 7011450674799182141
+          rid: 5814834649589875081
+    - rid: 5814834649589875076
       type: {class: SetVariableValueAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -647,23 +609,23 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182128
+          rid: 5814834649589875063
         Variable:
-          rid: 7011450674799181835
+          rid: 5814834649589875047
         Value:
-          rid: 7011450674799182099
-    - rid: 7011450674799182142
+          rid: 5814834649589875082
+    - rid: 5814834649589875077
       type: {class: IsResourcesLowCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
           rid: 8455035058607620282
         HiveNectar:
-          rid: 7011450674799181830
+          rid: 5814834649589875042
         HivePollen:
-          rid: 7011450674799181831
+          rid: 5814834649589875043
         Threshold:
-          rid: 7011450674799181832
-    - rid: 7011450674799182143
+          rid: 5814834649589875044
+    - rid: 5814834649589875078
       type: {class: IdleAroundHiveAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -672,16 +634,16 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182132
+          rid: 5814834649589875067
         Bee:
-          rid: 7011450672179577855
+          rid: 5814834649589875035
         Hive:
-          rid: 7011450674799181829
+          rid: 5814834649589875041
         HiveInteractArea:
-          rid: 7011450674799181833
+          rid: 5814834649589875045
         Speed:
-          rid: 7011450674799181824
-    - rid: 7011450674799182144
+          rid: 5814834649589875036
+    - rid: 5814834649589875079
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -690,13 +652,37 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182132
+          rid: 5814834649589875067
         m_Children:
-        - rid: 7011450674799182145
-        - rid: 7011450674799182146
-        - rid: 7011450674799182147
+        - rid: 5814834649589875083
+        - rid: 5814834649589875084
+        - rid: 5814834649589875085
         m_RegisteredObservers: []
-    - rid: 7011450674799182145
+    - rid: 5814834649589875080
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 3
+    - rid: 5814834649589875081
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 1
+    - rid: 5814834649589875082
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 5814834649589875083
       type: {class: WaitAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -705,10 +691,10 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182144
+          rid: 5814834649589875079
         SecondsToWait:
-          rid: 7011450674799182103
-    - rid: 7011450674799182146
+          rid: 5814834649589875086
+    - rid: 5814834649589875084
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -717,13 +703,13 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182144
+          rid: 5814834649589875079
         m_Children:
-        - rid: 7011450674799182148
-        - rid: 7011450674799182149
-        - rid: 7011450674799182150
+        - rid: 5814834649589875087
+        - rid: 5814834649589875088
+        - rid: 5814834649589875089
         m_RegisteredObservers: []
-    - rid: 7011450674799182147
+    - rid: 5814834649589875085
       type: {class: BranchingConditionComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -732,22 +718,30 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182144
+          rid: 5814834649589875079
         m_Children:
-        - rid: 7011450674799182151
-        - rid: 7011450674799182152
+        - rid: 5814834649589875090
+        - rid: 5814834649589875091
         m_RegisteredObservers: []
         m_Conditions:
-        - rid: 7011450674799182153
+        - rid: 5814834649589875092
         m_RequiresAllConditions: 0
         True:
-          rid: 7011450674799182151
+          rid: 5814834649589875090
         False:
-          rid: 7011450674799182152
+          rid: 5814834649589875091
         m_CurrentChild:
           rid: -2
         m_ObserverType: 0
-    - rid: 7011450674799182148
+    - rid: 5814834649589875086
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 3
+    - rid: 5814834649589875087
       type: {class: GetHiveResourcesAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -756,14 +750,14 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182146
+          rid: 5814834649589875084
         HiveNectarCount:
-          rid: 7011450674799181830
+          rid: 5814834649589875042
         HivePollenCount:
-          rid: 7011450674799181831
+          rid: 5814834649589875043
         Beehive:
-          rid: 7011450674799181829
-    - rid: 7011450674799182149
+          rid: 5814834649589875041
+    - rid: 5814834649589875088
       type: {class: LogVariableToConsoleAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -772,10 +766,10 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182146
+          rid: 5814834649589875084
         Variable:
-          rid: 7011450674799181830
-    - rid: 7011450674799182150
+          rid: 5814834649589875042
+    - rid: 5814834649589875089
       type: {class: LogVariableToConsoleAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -784,10 +778,10 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182146
+          rid: 5814834649589875084
         Variable:
-          rid: 7011450674799181831
-    - rid: 7011450674799182151
+          rid: 5814834649589875043
+    - rid: 5814834649589875090
       type: {class: SetVariableValueAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -796,12 +790,12 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182147
+          rid: 5814834649589875085
         Variable:
-          rid: 7011450674799181835
+          rid: 5814834649589875047
         Value:
-          rid: 7011450674799182110
-    - rid: 7011450674799182152
+          rid: 5814834649589875093
+    - rid: 5814834649589875091
       type: {class: SetVariableValueAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -810,22 +804,38 @@ MonoBehaviour:
         Graph:
           rid: 8455035058607620282
         m_Parent:
-          rid: 7011450674799182147
+          rid: 5814834649589875085
         Variable:
-          rid: 7011450674799181835
+          rid: 5814834649589875047
         Value:
-          rid: 7011450674799182111
-    - rid: 7011450674799182153
+          rid: 5814834649589875094
+    - rid: 5814834649589875092
       type: {class: IsResourcesLowCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
           rid: 8455035058607620282
         HiveNectar:
-          rid: 7011450674799181830
+          rid: 5814834649589875042
         HivePollen:
-          rid: 7011450674799181831
+          rid: 5814834649589875043
         Threshold:
-          rid: 7011450674799181832
+          rid: 5814834649589875044
+    - rid: 5814834649589875093
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 1
+    - rid: 5814834649589875094
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
     - rid: 8455035058607620282
       type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -837,8 +847,8 @@ MonoBehaviour:
           rid: 8455035058607620283
         BlackboardGroupReferences: []
         Root:
-          rid: 7011450674799182112
-        m_VersionTimestamp: 639306124075086244
+          rid: 5814834649589875032
+        m_VersionTimestamp: 639328888305702428
     - rid: 8455035058607620283
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -849,19 +859,20 @@ MonoBehaviour:
       type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         m_Variables:
-        - rid: 7011450672179577855
-        - rid: 7011450674799181824
-        - rid: 7011450674799181825
-        - rid: 7011450674799181826
-        - rid: 7011450674799181827
-        - rid: 7011450674799181828
-        - rid: 7011450674799181829
-        - rid: 7011450674799181830
-        - rid: 7011450674799181831
-        - rid: 7011450674799181832
-        - rid: 7011450674799181833
-        - rid: 7011450674799181834
-        - rid: 7011450674799181835
+        - rid: 5814834649589875035
+        - rid: 5814834649589875036
+        - rid: 5814834649589875037
+        - rid: 5814834649589875038
+        - rid: 5814834649589875039
+        - rid: 5814834649589875040
+        - rid: 5814834649589875041
+        - rid: 5814834649589875042
+        - rid: 5814834649589875043
+        - rid: 5814834649589875044
+        - rid: 5814834649589875045
+        - rid: 5814834649589875046
+        - rid: 5814834649589875047
+        - rid: 5814834649589875048
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -931,7 +942,7 @@ MonoBehaviour:
   - rid: 7011450672179577400
   - rid: 7011450672179577696
   - rid: 7011450674799181970
-  m_VersionTimestamp: 639306124075086244
+  m_VersionTimestamp: 639328888305702428
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: 7390184367564850268}
   m_RuntimeGraph: {fileID: -7627645078566634896}
@@ -994,7 +1005,7 @@ MonoBehaviour:
     NamedChildren: []
     IsPlaceholder: 0
   - Name: FindTargetFlower
-    Story: '[Bee] find [flower]'
+    Story: '[Bee] find [flower] in [FlowerMemory]'
     RuntimeTypeString: FindTargetFlowerAction, Assembly-CSharp, Version=0.0.0.0,
       Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
@@ -1010,6 +1021,12 @@ MonoBehaviour:
       Type:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: FlowerMemory
+      Type:
+        m_SerializableType: System.Collections.Generic.List`1[[UnityEngine.GameObject,
+          UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]],
+          mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
       Tooltip: 
     NamedChildren: []
     IsPlaceholder: 0
@@ -1256,6 +1273,36 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 5814834649589875029
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: FlowerMemory
+        Type:
+          m_SerializableType: System.Collections.Generic.List`1[[UnityEngine.GameObject,
+            UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]],
+            mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 5814834649589875030
+        LinkedVariable:
+          rid: 5814834649589875031
+    - rid: 5814834649589875030
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: []
+    - rid: 5814834649589875031
+      type: {class: 'TypedVariableModel`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 11996508892972843436
+          m_Value1: 11727906222297020352
+        Name: FlowerMemory
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: []
     - rid: 6293314389425259117
       type: {class: StickyNoteModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -1269,7 +1316,7 @@ MonoBehaviour:
     - rid: 6293314389425259249
       type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: 103.34115, y: 639.90466}
+        Position: {x: 35.769524, y: 638.6052}
         ID:
           m_Value0: 9544414679670755700
           m_Value1: 2077129976423016808
@@ -1286,6 +1333,7 @@ MonoBehaviour:
         m_FieldValues:
         - rid: 6293314389425259464
         - rid: 6293314389425259252
+        - rid: 5814834649589875029
     - rid: 6293314389425259250
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -2098,7 +2146,7 @@ MonoBehaviour:
     - rid: 7011450672179577260
       type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: 271.84125, y: 44.79583}
+        Position: {x: 271.84125, y: 4.4657564}
         ID:
           m_Value0: 4593017029403186003
           m_Value1: 11470670481631180647
@@ -4957,7 +5005,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
   m_Name: BeeAI Blackboard
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.RuntimeBlackboardAsset
-  VersionTimestamp: 639300102125734377
+  VersionTimestamp: 639328888284179090
   AssetID:
     m_Value0: 6070447639584981926
     m_Value1: 3851064245641744921
@@ -4976,10 +5024,19 @@ MonoBehaviour:
     - rid: 6293314390623256850
     - rid: 6293314389425259199
     - rid: 8455035058607620842
+    - rid: 5814834649589874814
   m_SharedBlackboardVariableGuids: []
   references:
     version: 2
     RefIds:
+    - rid: 5814834649589874814
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11996508892972843436
+          m_Value1: 11727906222297020352
+        Name: FlowerMemory
+        m_Value: []
     - rid: 6293314389425258708
       type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -5113,13 +5170,24 @@ MonoBehaviour:
   - rid: 6293314390623256817
   - rid: 6293314389425259174
   - rid: 8455035058607620825
-  m_VersionTimestamp: 639306105182063230
+  - rid: 5814834649589874750
+  m_VersionTimestamp: 639328888284179090
   m_CommandBuffer:
     m_Commands: []
   m_RuntimeBlackboardAsset: {fileID: 1647689969320190158}
   references:
     version: 2
     RefIds:
+    - rid: 5814834649589874750
+      type: {class: 'TypedVariableModel`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 11996508892972843436
+          m_Value1: 11727906222297020352
+        Name: FlowerMemory
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: []
     - rid: 6293314389425258687
       type: {class: 'TypedVariableModel`1[[System.Int32, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:

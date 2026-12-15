@@ -51,7 +51,8 @@ public partial class CollectResourcesAction : Action
         // Check if the flower has any nectar or pollen remaining
         if (flower.GetNectar() <= 0.0001 && flower.GetPollen() <= 0.0001)
         {
-            return Status.Failure;
+            // Return Success instead of Failure to indicate finished collecting from this flower
+            return Status.Success;
         }
 
         // Resource Collection
